@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Porsche · Painel de vendas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F6F7;--ink:#15171A;--mute:#6B7078;--line:#E1E4E8;--bar:#AEB4BC;--accent:#C8102E;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101215;--ink:#ECEDEF;--mute:#8C9199;--line:#262A30;--bar:#5B616B;--accent:#E8384F}}
+:root[data-theme="dark"]{--bg:#101215;--ink:#ECEDEF;--mute:#8C9199;--line:#262A30;--bar:#5B616B;--accent:#E8384F}
+html{background:var(--bg);scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.55 Jost,"Helvetica Neue",Arial,sans-serif}
+.app{display:grid;grid-template-columns:290px minmax(0,1fr);min-height:100vh}
+aside{position:sticky;top:0;align-self:start;height:100vh;padding:44px 30px;border-right:1px solid var(--line);overflow:auto}
+.brand{font-size:26px;font-weight:300;letter-spacing:.04em;margin:0}
+.brand-sub{color:var(--mute);margin:2px 0 48px}
+aside h2{font-size:15px;font-weight:500;margin:0 0 18px}
+.f{display:block;margin-bottom:22px}
+.f span{display:block;color:var(--mute);font-size:13px;margin-bottom:4px}
+select{width:100%;font:inherit;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);padding:8px 0;border-radius:0;cursor:pointer}
+select option{color:#15171A}
+select:hover{border-color:var(--mute)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.reset{background:none;border:0;border-bottom:1px solid var(--ink);color:var(--ink);padding:2px 0;margin-top:6px}
+.cnt{color:var(--mute);font-size:13px;margin-top:28px}
+main{padding:52px clamp(24px,5vw,72px) 64px;max-width:1240px;width:100%}
+h1{font-size:38px;font-weight:300;margin:0;letter-spacing:-.01em}
+.lead{color:var(--mute);margin:4px 0 44px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:72px}
+.k{padding:26px 24px 26px 0}.k+.k{padding-left:24px;border-left:1px solid var(--line)}
+.k small{display:block;color:var(--mute);font-size:13px}
+.k b{display:block;font-size:36px;font-weight:300;line-height:1.2;margin:6px 0 2px}
+.k i{font-style:normal;color:var(--mute);font-size:13px}
+section{margin-bottom:72px}
+h2.q{font-size:24px;font-weight:400;margin:0 0 6px}
+.sub{color:var(--mute);margin:0 0 28px;max-width:62ch}
+.head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;margin-bottom:8px}
+.seg{display:flex;gap:22px}
+.seg button{background:none;border:0;border-bottom:1px solid transparent;color:var(--mute);padding:4px 0}
+.seg button[aria-pressed=true]{color:var(--ink);border-color:var(--accent)}
+.scroll{overflow-x:auto}
+.chart{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:5px;margin-top:20px}
+.col{display:flex;flex-direction:column;height:250px}
+.col b{height:20px;display:flex;justify-content:center;white-space:nowrap;font-weight:400;font-size:13px;color:var(--accent)}
+.tr{flex:1;display:flex;align-items:flex-end;border-bottom:1px solid var(--line)}
+.tr i{display:block;width:100%;background:var(--bar);min-height:1px}
+.fut .tr i{background:repeating-linear-gradient(135deg,var(--bar) 0 3px,transparent 3px 6px)}
+.pk .tr i{background:var(--accent)}
+.col span{height:24px;padding-top:6px;display:flex;justify-content:center;white-space:nowrap;font-size:12px;color:var(--mute)}
+.note{color:var(--mute);font-size:13px;margin:14px 0 0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:64px}
+h3{font-size:15px;font-weight:500;margin:0 0 10px}
+.hb{display:grid;grid-template-columns:minmax(110px,150px) 1fr 74px;gap:14px;align-items:center;padding:8px 0;font-size:14px}
+.hb .t{height:3px;background:var(--line)}.hb .t i{display:block;height:100%;background:var(--bar)}
+.hb.top .t i{background:var(--accent)}
+.hb em{font-style:normal;color:var(--mute);text-align:right;font-size:13px}
+.sc{max-height:400px;overflow:auto;border-top:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{position:sticky;top:0;background:var(--bg);text-align:left;font-weight:400;color:var(--mute);padding:12px 12px 12px 0;border-bottom:1px solid var(--line)}
+td{padding:11px 12px 11px 0;border-bottom:1px solid var(--line)}
+.r{text-align:right;padding-right:28px}
+td small{color:var(--mute);margin-left:4px}
+.ir{display:grid;grid-template-columns:84px 1fr;gap:20px;padding:24px 0;border-top:1px solid var(--line)}
+.ir:last-child{border-bottom:1px solid var(--line)}
+.ir strong{font-size:30px;font-weight:300}
+.ir p{margin:0 0 6px;max-width:76ch}.ir .meta{color:var(--mute);font-size:13px}
+.warn{color:var(--accent);font-size:13px}
+.empty{color:var(--mute);padding:28px 0}
+footer{color:var(--mute);font-size:13px;border-top:1px solid var(--line);padding-top:20px;max-width:90ch}
+@media (max-width:960px){
+.app{grid-template-columns:1fr}
+aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:28px 24px}
+.brand-sub{margin-bottom:24px}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
+.kpis{grid-template-columns:1fr 1fr}.k:nth-child(3){padding-left:0;border-left:0}
+.pair{grid-template-columns:1fr;gap:44px}
+.ir{grid-template-columns:1fr;gap:6px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+<p class="brand">Porsche</p><p class="brand-sub">Painel de vendas</p>
+<h2>Filtros</h2>
+<div class="fg">
+<label class="f"><span>Modelo da Porsche</span><select id="fm"></select></label>
+<label class="f"><span>Cidade</span><select id="fc"></select></label>
+<label class="f"><span>Método de pagamento</span><select id="fp"></select></label>
+<label class="f"><span>Ano do modelo</span><select id="fy"></select></label>
+</div>
+<button class="reset" id="rs">Limpar filtros</button>
+<p class="cnt" id="cnt"></p>
+</aside>
+<main>
+<h1>Painel de vendas</h1>
+<p class="lead">100 vendas registradas, de mar/2024 a out/2027. Valores em dólares (US$).</p>
+<div class="kpis" id="kpis"></div>
+
+<section>
+<div class="head"><h2 class="q">Quando vendemos mais?</h2>
+<div class="seg" id="sper"><button data-v="mes" aria-pressed="true">Mês a mês</button><button data-v="tri" aria-pressed="false">Trimestre</button><button data-v="saz" aria-pressed="false">Sazonalidade</button></div></div>
+<div class="head"><p class="sub" id="pins" style="margin:0"></p>
+<div class="seg" id="smet"><button data-v="n" aria-pressed="true">Unidades</button><button data-v="v" aria-pressed="false">Receita</button></div></div>
+<div class="scroll"><div class="chart" id="chart"></div></div>
+<p class="note" id="pnote"></p>
+</section>
+
+<section>
+<h2 class="q">O que lidera nas vendas?</h2>
+<p class="sub">Participação de cada método de pagamento e de cada família de modelo, conforme os filtros.</p>
+<div class="pair"><div><h3>Método de pagamento</h3><div id="pay"></div></div><div><h3>Família de modelo</h3><div id="fam"></div></div></div>
+</section>
+
+<section>
+<h2 class="q">Modelo e pagamento mais usados por cidade</h2>
+<p class="sub">Ordenado por número de vendas. Em caso de empate, vale a maior receita.</p>
+<div class="sc" id="reg"></div>
+</section>
+
+<section>
+<h2 class="q">Como vender mais em cada região</h2>
+<p class="sub">Leitura por estado, onde há volume suficiente para comparar. Os cinco estados de maior receita aparecem primeiro.</p>
+<div id="ins"></div>
+</section>
+<footer>13 registros têm datas inexistentes (como 30/02/2024) e ficam fora da análise de período, mas contam nas demais métricas. 22 vendas têm data posterior a hoje (29/11/2026) e aparecem hachuradas no gráfico. A receita inclui vendas canceladas. Wire transfer, transferência bancária e ACH aparecem separados, como na planilha.</footer>
+</main>
+</div>
+<script>
+const D=[[null,"718 Cayman","718",2022,79500.0,"Credit Card","Boston","MA","Delivered",0],["2024-03-14","911 Turbo S","911",2024,235000.0,"Wire Transfer","Seattle","WA","Delivered",0],["2024-04-18","Cayenne Coupe","Cayenne",2023,112750.0,"Financing","Austin","TX","In Transit",0],[null,"Macan S","Macan",2021,68900.0,"Cash","Denver","CO","Pending",0],["2024-05-22","Taycan 4S","Taycan",2024,121000.0,"Bank Transfer","Los Angeles","CA","Delivered",0],["2024-08-06","Panamera 4","Panamera",2023,104500.0,"Credit Card","Miami","FL","Cancelled",0],["2024-07-11","911 Carrera S","911",2020,96300.0,"Lease","New York","NY","Delivered",0],["2024-07-15","Cayenne E-Hybrid","Cayenne",2022,89750.0,"Wire Transfer","San Diego","CA","Pending Approval",0],["2024-08-19","718 Boxster","718",2021,73500.0,"Debit Card","Chicago","IL","Shipped",0],["2024-09-02","Macan GTS","Macan",2024,95000.0,"Financing","Phoenix","AZ","In Transit",0],["2024-09-17","Taycan Turbo","Taycan",2023,153200.5,"ACH Payment","Dallas","TX","Delivered",0],["2024-10-04","911 GT3","911",2024,241000.0,"Wire Transfer","Las Vegas","NV","Pending",0],["2024-05-11","Panamera Turbo S","Panamera",2022,132000.0,"Cash","San Jose","CA","Delivered",0],["2024-12-12","Cayenne Turbo GT","Cayenne",2024,188000.0,"Crypto Payment","Houston","TX","Awaiting Delivery",0],["2024-12-25","911 Carrera Cabriolet","911",2023,127800.0,"Credit Card","Atlanta","GA","Delivered",0],["2025-01-06","Macan","Macan",2021,58900.0,"Bank Transfer","Orlando","FL","Pending",0],["2025-01-23","718 Spyder RS","718",2024,164000.0,"Financing","Portland","OR","In Transit",0],["2025-02-14","Taycan Cross Turismo","Taycan",2023,118500.0,"Wire Transfer","Charlotte","NC","Delivered",0],[null,"Cayenne S","Cayenne",2022,91300.0,"Credit Card","Nashville","TN","Pending",0],["2025-03-21","911 Targa 4S","911",2024,158750.0,"Lease","Minneapolis","MN","Delivered",0],["2025-03-28","Panamera","Panamera",2020,72000.0,"Bank Transfer","Philadelphia","PA","Cancelled",0],["2025-04-09","Macan Electric","Macan",2025,86500.0,"Wire Transfer","San Antonio","TX","Delivered",0],[null,"911 Dakar","911",2024,270000.0,"Cash","Salt Lake City","UT","Awaiting Pickup",0],["2025-05-12","Taycan GTS","Taycan",2023,139000.0,"Financing","Raleigh","NC","In Transit",0],["2025-06-18","Cayenne","Cayenne",2021,76800.0,"Credit Card","Detroit","MI","Delivered",0],[null,"718 Cayman GT4 RS","718",2024,173600.0,"Wire Transfer","Columbus","OH","Pending",0],["2025-07-07","911 Carrera GTS","911",2022,119900.0,"Cash","Indianapolis","IN","Delivered",0],["2025-07-22","Panamera 4 E-Hybrid","Panamera",2023,109250.0,"Lease","Fort Worth","TX","In Transit",0],["2025-08-14","Macan T","Macan",2022,82000.0,"Wire Transfer","Jacksonville","FL","Delivered",0],["2025-09-01","Taycan Turbo S","Taycan",2025,214000.0,"Crypto Payment","San Diego","CA","Pending Review",0],[null,"911 Carrera","911",2024,124500.0,"Credit Card","Tampa","FL","Delivered",0],["2025-09-18","Cayenne S","Cayenne",2023,98200.0,"Bank Transfer","Sacramento","CA","Pending",0],["2025-10-04","Macan","Macan",2022,67500.0,"Financing","Cleveland","OH","Delivered",0],["2025-10-12","Taycan","Taycan",2025,116900.0,"Wire Transfer","Milwaukee","WI","In Transit",0],["2025-10-29","Panamera 4S","Panamera",2024,112000.0,"Cash","Kansas City","MO","Delivered",0],["2025-02-11","718 Boxster","718",2021,74000.0,"Debit Card","Omaha","NE","Cancelled",0],["2025-11-16","911 Turbo","911",2024,198300.0,"Wire Transfer","Albuquerque","NM","Awaiting Delivery",0],["2025-11-18","Cayenne Coupe","Cayenne",2023,103750.0,"Wire Transfer","Tucson","AZ","Pending Approval",0],[null,"Macan GTS","Macan",2024,93600.0,"Financing","Fresno","CA","Shipped",0],["2025-12-07","Taycan 4S","Taycan",2025,129000.0,"ACH Payment","Virginia Beach","VA","In Transit",0],["2025-12-22","Panamera Turbo","Panamera",2022,136000.0,"Credit Card","Colorado Springs","CO","Delivered",0],["2025-12-04","911 GT3 RS","911",2024,286500.0,"Wire Transfer","Arlington","TX","Pending",0],["2026-01-08","Cayenne E-Hybrid","Cayenne",2023,92800.0,"Lease","Bakersfield","CA","Delivered",0],["2026-01-15","Macan T","Macan",2022,72400.0,"Cash","Mesa","AZ","Awaiting Pickup",0],["2026-01-28","Taycan Turbo","Taycan",2025,158500.0,"Crypto Payment","Atlanta","GA","Delivered",0],["2026-02-03","718 Cayman","718",2021,69900.0,"Bank Transfer","Long Beach","CA","Pending",0],[null,"911 Targa 4","911",2024,141250.0,"Financing","Oakland","CA","In Transit",0],["2026-02-19","Panamera","Panamera",2020,71500.0,"Wire Transfer","Tulsa","OK","Delivered",0],["2026-02-25","Cayenne Turbo","Cayenne",2023,146800.0,"Credit Card","Wichita","KS","Pending",0],["2026-03-01","Macan Electric","Macan",2025,89700.0,"Lease","New Orleans","LA","Delivered",0],["2026-03-14","911 Carrera S","911",2022,104600.0,"Bank Transfer","Honolulu","HI","Cancelled",0],["2026-03-23","Taycan GTS","Taycan",2024,142000.0,"Wire Transfer","Anaheim","CA","Delivered",0],["2026-04-08","Cayenne","Cayenne",2021,78400.0,"Cash","Henderson","NV","Awaiting Review",0],[null,"718 Spyder RS","718",2025,169000.0,"Financing","Lexington","KY","In Transit",0],["2026-04-21","911 Dakar","911",2024,268900.0,"Credit Card","Riverside","CA","Delivered",0],["2026-04-29","Panamera 4","Panamera",2023,101300.0,"Wire Transfer","Corpus Christi","TX","Pending",0],["2026-05-05","Macan S","Macan",2021,66750.0,"Cash","St. Louis","MO","Delivered",0],["2026-05-14","Taycan Cross Turismo","Taycan",2024,127900.0,"Lease","Pittsburgh","PA","In Transit",0],["2026-05-23","Cayenne Turbo GT","Cayenne",2025,200000.0,"Wire Transfer","Cincinnati","OH","Delivered",0],["2026-06-02","911 Carrera Cabriolet","911",2023,132000.0,"Crypto Payment","Anchorage","AK","Pending Review",0],["2026-06-15","718 Cayman GT4 RS","718",2024,176400.0,"Credit Card","Plano","TX","Delivered",0],[null,"Panamera 4 E-Hybrid","Panamera",2022,108500.0,"Bank Transfer","Newark","NJ","Cancelled",0],["2026-07-07","Macan","Macan",2021,59000.0,"Financing","Greensboro","NC","Awaiting Delivery",0],["2026-07-20","Taycan Turbo S","Taycan",2025,218000.0,"Wire Transfer","Lincoln","NE","Pending",0],["2026-07-25","Cayenne S","Cayenne",2024,99950.0,"Debit Card","Jersey City","NJ","Delivered",0],["2026-04-08","911 Carrera GTS","911",2024,121750.0,"Credit Card","Chandler","AZ","Delivered",0],["2026-08-18","718 Boxster GTS","718",2023,91500.0,"Lease","Reno","NV","Shipped",0],["2026-08-31","Panamera Turbo S","Panamera",2022,134000.0,"Wire Transfer","Buffalo","NY","In Transit",0],["2026-09-09","Macan GTS","Macan",2024,96800.0,"ACH Payment","Durham","NC","Delivered",0],["2026-09-17","Taycan 4S","Taycan",2025,131600.0,"Wire Transfer","Laredo","TX","Pending Approval",0],["2026-09-28","Cayenne E-Hybrid","Cayenne",2023,94300.0,"Cash","Madison","WI","Delivered",0],["2026-10-06","911 Turbo S","911",2025,242000.0,"Crypto Payment","Lubbock","TX","Awaiting Pickup",0],["2026-10-16","718 Cayman S","718",2022,82750.0,"Credit Card","Toledo","OH","Cancelled",0],["2026-10-29","Macan Electric","Macan",2026,91300.0,"Wire Transfer","Irvine","CA","Delivered",0],["2026-11-03","Panamera","Panamera",2021,79900.0,"Financing","Garland","TX","Pending",0],[null,"Cayenne Coupe","Cayenne",2024,111000.0,"Bank Transfer","Irving","TX","In Transit",0],["2026-12-11","911 Targa 4S","911",2023,156500.0,"Cash","Chesapeake","VA","Delivered",1],["2026-12-24","Taycan","Taycan",2025,119900.0,"Lease","Scottsdale","AZ","Pending",1],["2026-12-28","Macan T","Macan",2022,73200.0,"Wire Transfer","Norfolk","VA","Delivered",1],["2026-12-28","911 GT3","911",2024,224000.0,"Wire Transfer","Boise","ID","Awaiting Delivery",1],["2027-01-15","911 Carrera","911",2024,126900.0,"Credit Card","Orlando","FL","Delivered",1],["2027-01-29","Cayenne","Cayenne",2023,84500.0,"Bank Transfer","San Jose","CA","Pending",1],["2027-02-11","Macan S","Macan",2022,69800.0,"Financing","Tampa","FL","Delivered",1],[null,"Taycan 4S","Taycan",2025,132700.0,"Wire Transfer","Denver","CO","In Transit",0],["2027-03-05","Panamera","Panamera",2021,81000.0,"Cash","Austin","TX","Delivered",1],["2027-03-18","718 Cayman","718",2023,78900.0,"Debit Card","Seattle","WA","Cancelled",1],["2027-04-02","911 Turbo S","911",2026,249300.0,"Wire Transfer","Boston","MA","Awaiting Delivery",1],["2027-04-15","Cayenne Coupe","Cayenne",2024,108750.0,"Wire Transfer","Phoenix","AZ","Pending Approval",1],[null,"Macan Electric","Macan",2026,92600.0,"Financing","Chicago","IL","Shipped",0],["2027-05-12","Taycan Turbo","Taycan",2025,164000.0,"ACH Payment","Dallas","TX","In Transit",1],["2027-05-27","Panamera 4S","Panamera",2024,119000.0,"Credit Card","San Francisco","CA","Delivered",1],["2027-06-04","911 GT3","911",2026,232500.0,"Wire Transfer","Las Vegas","NV","Pending",1],["2027-06-18","Cayenne E-Hybrid","Cayenne",2023,96800.0,"Lease","Charlotte","NC","Delivered",1],["2027-07-03","Macan T","Macan",2022,74400.0,"Cash","Mesa","AZ","Awaiting Pickup",1],["2027-07-22","Taycan GTS","Taycan",2025,148500.0,"Crypto Payment","Atlanta","GA","Delivered",1],["2027-08-08","718 Boxster","718",2021,71900.0,"Bank Transfer","Long Beach","CA","Pending",1],["2027-08-23","911 Targa 4","911",2024,143250.0,"Financing","Oakland","CA","In Transit",1],["2027-09-19","Panamera Turbo","Panamera",2020,137500.0,"Wire Transfer","Tulsa","OK","Delivered",1],["2027-09-25","Cayenne Turbo GT","Cayenne",2025,204800.0,"Credit Card","Wichita","KS","Pending",1],["2027-10-01","911 Dakar","911",2024,271700.0,"Lease","New Orleans","LA","Delivered",1]];
+const R=D.map(a=>({d:a[0],m:a[1],f:a[2],y:a[3],p:a[4],pm:a[5],c:a[6],s:a[7],st:a[8],fu:a[9]}));
+const $=id=>document.getElementById(id);
+const PT={"Wire Transfer":"Wire transfer","Bank Transfer":"Transferência bancária","ACH Payment":"ACH","Credit Card":"Cartão de crédito","Debit Card":"Cartão de débito","Cash":"Dinheiro","Financing":"Financiamento","Lease":"Leasing","Crypto Payment":"Criptomoeda"};
+const PG={"Wire Transfer":"a","Bank Transfer":"a","ACH Payment":"a","Cash":"a","Financing":"f","Lease":"f","Credit Card":"c","Debit Card":"c","Crypto Payment":"x"};
+const TIP={a:"Predomina o pagamento à vista: ofereça atendimento consultivo, personalização sob encomenda e entrega concierge em vez de desconto.",
+f:"Predominam financiamento e leasing: leve simulações de parcela ao showroom e negocie taxas diferenciadas com bancos parceiros.",
+c:"Predomina o cartão: crie benefícios de pontos ou cashback com emissores e aceite o sinal no cartão para acelerar o fechamento.",
+x:"A criptomoeda pesa na região: comunique a aceitação como diferencial e garanta conversão cambial segura."};
+const L=k=>PT[k]||k, MES=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+const fm=new Intl.NumberFormat("pt-BR",{style:"currency",currency:"USD",maximumFractionDigits:0});
+const fc=v=>new Intl.NumberFormat("pt-BR",{style:"currency",currency:"USD",notation:"compact",maximumFractionDigits:1}).format(v);
+const E='<p class="empty">Nenhuma venda com esses filtros. Remova um filtro para ver resultados.</p>';
+const S={per:"mes",met:"n"}, F={m:"",c:"",pm:"",y:""};
+const sum=a=>a.reduce((s,r)=>s+r.p,0);
+const grp=(a,k)=>{const o={};a.forEach(r=>{const x=o[k(r)]??={n:0,v:0,r:[]};x.n++;x.v+=r.p;x.r.push(r)});return o};
+const rank=(a,k)=>Object.entries(grp(a,k)).sort((x,y)=>y[1].n-x[1].n||y[1].v-x[1].v);
+const uniq=k=>[...new Set(R.map(r=>r[k]))];
+function fill(id,vals,lab=x=>x){$(id).innerHTML='<option value="">Todos</option>'+vals.map(v=>`<option value="${v}">${lab(v)}</option>`).join("")}
+fill("fm",uniq("m").sort());fill("fc",uniq("c").sort((a,b)=>a.localeCompare(b)));fill("fp",uniq("pm").sort(),L);fill("fy",uniq("y").sort((a,b)=>b-a));
+[["fm","m"],["fc","c"],["fp","pm"],["fy","y"]].forEach(([id,k])=>$(id).onchange=e=>{F[k]=e.target.value;render()});
+$("rs").onclick=()=>{Object.keys(F).forEach(k=>F[k]="");["fm","fc","fp","fy"].forEach(i=>$(i).value="");render()};
+[["sper","per"],["smet","met"]].forEach(([id,k])=>$(id).onclick=e=>{const b=e.target.closest("button");if(!b)return;S[k]=b.dataset.v;[...$(id).children].forEach(x=>x.setAttribute("aria-pressed",x===b));render()});
+
+function periods(a,per){
+ const g={},d=a.filter(r=>r.d);
+ d.forEach(r=>{const [y,m]=r.d.split("-"),q=Math.ceil(m/3);
+  const k=per==="mes"?`${y}-${m}`:per==="tri"?`${y}-T${q}`:m;
+  const l=per==="mes"?`${MES[m-1]}/${y.slice(2)}`:per==="tri"?`T${q}/${y.slice(2)}`:MES[m-1];
+  const x=g[k]??={k,l,n:0,v:0,fut:true};x.n++;x.v+=r.p;if(!r.fu)x.fut=false});
+ if(per==="mes"&&d.length){const ks=d.map(r=>r.d.slice(0,7)).sort();let [y,m]=ks[0].split("-").map(Number);const [ey,em]=ks.at(-1).split("-").map(Number);
+  while(y<ey||(y===ey&&m<=em)){const k=`${y}-${String(m).padStart(2,"0")}`;g[k]??={k,l:`${MES[m-1]}/${String(y).slice(2)}`,n:0,v:0,fut:false};if(++m>12){m=1;y++}}}
+ if(per==="saz")MES.forEach((l,i)=>{const k=String(i+1).padStart(2,"0");g[k]??={k,l,n:0,v:0,fut:false}});
+ return Object.values(g).sort((x,y)=>x.k<y.k?-1:1)}
+
+function render(){
+ const a=R.filter(r=>(!F.m||r.m===F.m)&&(!F.c||r.c===F.c)&&(!F.pm||r.pm===F.pm)&&(!F.y||String(r.y)===F.y));
+ $("cnt").textContent=`${a.length} de ${R.length} vendas`;
+ if(!a.length){["kpis","chart","pay","fam","reg","ins"].forEach(i=>$(i).innerHTML=E);$("pins").textContent="";$("pnote").textContent="";return}
+ const n=a.length,v=sum(a),ps=periods(a,S.per),met=S.met;
+ const pk=ps.length?ps.reduce((b,x)=>x[met]>b[met]||(x[met]===b[met]&&x.v>b.v)?x:b,ps[0]):null;
+ const ps_=p=>p.map(r=>r.p),mn=Math.min(...ps_(a)),mx=Math.max(...ps_(a));
+ $("kpis").innerHTML=[["Receita total",fc(v),fm.format(v)],["Vendas",n,`${new Set(a.map(r=>r.c)).size} cidades`],["Ticket médio",fc(v/n),`de ${fc(mn)} a ${fc(mx)}`],["Período de pico",pk?pk.l:"–",pk?`${pk.n} vendas · ${fc(pk.v)}`:"sem datas válidas"]]
+  .map(([l,b,s])=>`<div class="k"><small>${l}</small><b>${b}</b><i>${s}</i></div>`).join("");
+ if(pk){const mxv=Math.max(...ps.map(x=>x[met])),tot=ps.reduce((s,x)=>s+x[met],0);
+  $("pins").textContent=`${pk.l} é o pico: ${Math.round(pk[met]/tot*100)}% ${met==="n"?"das vendas":"da receita"} com data válida.`;
+  $("chart").style.minWidth=ps.length>14?ps.length*24+"px":"0";
+  $("chart").innerHTML=ps.map((x,i)=>`<div class="col${x===pk?" pk":""}${x.fut?" fut":""}" title="${x.l}: ${x.n} vendas · ${fm.format(x.v)}"><b>${x===pk?(met==="n"?x.n:fc(x.v)):""}</b><div class="tr"><i style="height:${x[met]/mxv*100}%"></i></div><span>${S.per==="mes"&&i%3?"":x.l}</span></div>`).join("");
+  $("pnote").textContent=ps.some(x=>x.fut)?"Barras hachuradas: datas posteriores a hoje (29/11/2026).":""}
+ else{$("pins").textContent="";$("chart").innerHTML=E;$("pnote").textContent=""}
+ bars("pay",a,"pm",L);bars("fam",a,"f",x=>x);
+ $("reg").innerHTML=`<table><thead><tr><th>Cidade</th><th class="r">Vendas</th><th>Modelo mais vendido</th><th>Pagamento mais usado</th></tr></thead><tbody>${rank(a,r=>r.c).map(([c,x])=>`<tr><td>${c}<small>${x.r[0].s}</small></td><td class="r">${x.n}</td><td>${rank(x.r,r=>r.m)[0][0]}</td><td>${L(rank(x.r,r=>r.pm)[0][0])}</td></tr>`).join("")}</tbody></table>`;
+ insights(a)}
+
+function bars(id,a,k,lab){const g=rank(a,r=>r[k]),m=g[0][1].n;
+ $(id).innerHTML=g.map(([name,x],i)=>`<div class="hb${i?"":" top"}"><span>${lab(name)}</span><div class="t"><i style="width:${x.n/m*100}%"></i></div><em>${x.n} · ${Math.round(x.n/a.length*100)}%</em></div>`).join("")}
+
+function insights(a){
+ const avg=sum(a)/a.length,ok=a.filter(r=>r.st==="Delivered").length,cx=a.filter(r=>r.st==="Cancelled").length;
+ const gs=Object.entries(grp(a,r=>r.s)).sort((x,y)=>y[1].v-x[1].v).slice(0,5);
+ const gen=`<div class="ir"><strong>Geral</strong><div><p class="meta">${a.length} vendas na seleção</p><p>${ok} entregues, ${cx} canceladas e ${a.length-ok-cx} em andamento. Acompanhe o pipeline de entrega: cada cancelamento ou atraso adia receita já conquistada.</p></div></div>`;
+ $("ins").innerHTML=gen+gs.map(([s,x])=>{
+  const fs=rank(x.r,r=>r.f),pm=rank(x.r,r=>r.pm)[0],g=rank(x.r,r=>PG[r.pm])[0][0],t=x.v/x.n/avg-1;
+  const tk=t>.1?` Ticket ${Math.round(t*100)}% acima da média: destaque as versões topo de linha.`:t<-.1?` Ticket ${Math.round(-t*100)}% abaixo da média: há espaço para vender opcionais e personalização.`:"";
+  return `<div class="ir"><strong>${s}</strong><div><p class="meta">${x.n} vendas · ${fc(x.v)} · ticket médio ${fc(x.v/x.n)}</p>
+  <p>Lidera ${fs[0][0]} (${fs[0][1].n} de ${x.n}) e o pagamento mais usado é ${L(pm[0]).toLowerCase()} (${Math.round(pm[1].n/x.n*100)}%).</p>
+  <p>Priorize estoque e test-drive de ${fs[0][0]}${fs[1]?`, com ${fs[1][0]} como alternativa`:""}. ${TIP[g]}${tk}${x.n<5?' <span class="warn">Amostra pequena: valide antes de agir.</span>':""}</p></div></div>`}).join("")}
+render();
+</script>
+</body>
+</html>
